@@ -1,5 +1,13 @@
 # spring-6-reactive-mongo
 
+[![Maven Build](https://github.com/dboeckli/spring-6-reactive-mongo/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/spring-6-reactive-mongo/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-reactive-mongo&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-reactive-mongo)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-reactive-mongo&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-reactive-mongo)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-reactive-mongo&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-reactive-mongo)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-reactive-mongo&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-reactive-mongo)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-reactive-mongo&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-reactive-mongo)
+
 Reactive REST API built with Spring Boot 4, Spring WebFlux and Spring Data Reactive MongoDB on Java 25.
 It is secured as an OAuth2 JWT resource server, exposes its endpoints via a reactive controller/service/
 repository stack, and ships with OpenAPI docs, Docker packaging and a Helm chart.
@@ -227,7 +235,7 @@ repo, starts opencode, and connects the IntelliJ MCP server.
 Allow the kit source (Codeberg without cloning):
 
 ```powershell
-sbx settings set kit.allowedSources --% "[\"docker.io/\",\"codeberg.org/dboeckli/\"]"
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
 ```
 
 Start a new sandbox:
@@ -257,3 +265,7 @@ The compose file brings up:
 
 ### Verify
 
+## Credits
+
+Many thanks to **John Thompson** ([@springframeworkguru](https://github.com/springframeworkguru), [springframework.guru](https://springframework.guru))
+for his excellent Spring Framework / Spring Boot courses on Udemy.
