@@ -24,7 +24,7 @@ import java.util.Objects;
 @AutoConfigureWebTestClient
 @AutoConfigureMetrics
 @Slf4j
-class ActuatorInfoTest {
+class ActuatorInfoIT {
 
     @Autowired
     ObjectMapper objectMapper;

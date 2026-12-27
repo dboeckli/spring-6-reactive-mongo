@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @Slf4j
 @Import({ AuthServerDockerContainer.class, TestMongoDockerContainer.class })
 @ExtendWith(MongoExtension.class)
-class Spring6ReactiveMongoApplicationTest {
+class Spring6ReactiveMongoApplicationIT {
 
     @Autowired
     BeerService beerService;
