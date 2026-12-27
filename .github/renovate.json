@@ -154,6 +154,19 @@
             "registryUrlTemplate": "https://repo.repsy.io/user08694146/helm-dboeckli"
         },
         {
+            "description": "Update auth server image version in AuthServerDockerContainer",
+            "customType": "regex",
+            "datasourceTemplate": "docker",
+            "depNameTemplate": "domboeckli/spring-6-auth-server",
+            "managerFilePatterns": [
+                "/(^|\\/)AuthServerDockerContainer\\.java$/"
+            ],
+            "matchStrings": [
+                "AUTH_SERVER_VERSION = \"(?<currentValue>[^\"]+)\""
+            ],
+            "autoReplaceStringTemplate": "AUTH_SERVER_VERSION = \"{{{newValue}}}\""
+        },
+        {
             "description": "Update mongo image version in Testcontainers tests",
             "customType": "regex",
             "datasourceTemplate": "docker",
