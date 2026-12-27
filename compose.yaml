@@ -8,7 +8,7 @@ services:
     ports:
       #- '27017'
       # this expose the port 27018 externally
-      - '27018:27017'
+      - "${MONGODB_HOST_PORT:-27018}:27017"
     healthcheck:
       test: [ "CMD", "mongosh", "--eval", "db.adminCommand('ping')" ]
       interval: 10s
@@ -17,18 +17,16 @@ services:
       start_period: 40s
   
   auth-server:
-    container_name: auth-server
     image: domboeckli/spring-6-auth-server:0.0.10
     ports:
-      - "9000:9000"
+      - "${AUTH_SERVER_HOST_PORT:-9000}:9000"
     expose:
       - 9000
     environment:
-      SPRING_SECURITY_OAUTH2_AUTHORIZATION_SERVER_ISSUER: http://localhost:9000
+      SPRING_SECURITY_OAUTH2_AUTHORIZATION_SERVER_ISSUER: "http://localhost:${AUTH_SERVER_HOST_PORT:-9000}"
   
   busybox:
     image: busybox:1.38.0
-    container_name: busybox
     depends_on:
       auth-server:
         condition: service_started

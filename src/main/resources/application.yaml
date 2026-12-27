@@ -108,8 +108,6 @@ spring:
   docker:
     compose:
       enabled: false
-      stop:
-        command: down
 
   mongodb:
     host: localhost

@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Import({ TestMongoDockerContainer.class, AuthServerDockerContainer.class })
 @AutoConfigureWebTestClient
 @Slf4j
-class OpenApiTest {
+class OpenApiIT {
 
     @Autowired
     private WebTestClient webTestClient;
