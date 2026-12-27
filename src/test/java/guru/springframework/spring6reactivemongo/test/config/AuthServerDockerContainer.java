@@ -27,7 +27,7 @@ public class AuthServerDockerContainer {
 
     private static final String DOCKER_REPO = "domboeckli";
 
-    private static final String AUTH_SERVER_VERSION = "0.0.7-SNAPSHOT";
+    private static final String AUTH_SERVER_VERSION = "0.0.10";
 
     static final int AUTH_SERVER_CONTAINER_PORT = 9000;
     static final int AUTH_SERVER_HOST_PORT = findRandomOpenPort();
