@@ -39,17 +39,14 @@ graph LR
 ## Getting started
 
 Server runs on port 8083. Requires the auth server running on port 9000.
-There are three profiles:
+There are two profiles:
 * default profile: expects a MongoDB installed and running on port 27017
-* docker-with-compose: is using the MongoDB created with docker-compose running on port 27018
-* docker-with-testcontainer: is using the MongoDB provided by testcontainer/docker running on random port
+* docker-with-compose: uses `compose.yaml` (MongoDB on port 27018, auth-server on port 9000, busybox); started automatically via `spring.docker.compose.enabled=true` when the app boots
 
-TODO: currently the docker container is created for all profiles. we should avoid that
+Tests require Docker:
 
-Then we have a second profile which starts the mongo-db with the testContainer feature which use docker. the exposed port is changing at each start.
-You can find the part in the spring boot startup log or via the "docker ps" command
-
-In Unit Test we are using the TestContainer within Docker which requires Docker Desktop installed. In that case the port does change with each test.
+* `*Test` (surefire) are unit tests without containers.
+* `*IT` (failsafe) are integration tests using Testcontainers (`TestMongoDockerContainer`, `AuthServerDockerContainer`, `MongoExtension`) and `Spring6ReactiveMongoApplicationComposeIT`, which starts `compose.yaml` via Testcontainers `ComposeContainer` with dynamic host ports and its own compose project. `compose.yaml` keeps the dev defaults (`MONGODB_HOST_PORT=27018`, `AUTH_SERVER_HOST_PORT=9000`, issuer `http://localhost:9000`).
 
 ## Request flows
 
@@ -262,8 +259,16 @@ The compose file brings up:
 
 - `auth-server` (port 9000) — required by the OAuth2 resource server
 - `mongodb` (port 27018) — required by the reactive data layer
+- `busybox` — readiness sidecar that checks the auth-server
 
 ### Verify
+
+```shell
+./mvnw clean verify
+```
+
+Runs format checks, unit tests (`*Test`), integration tests (`*IT`, including the ComposeContainer IT),
+Helm lint/template and OpenAPI generation. Docker is required.
 
 ## Credits
 

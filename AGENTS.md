@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Spring Boot 4 (parent 4.1.0) reactive backend on **Java 25** (enforced by the maven-enforcer plugin).
+Spring Boot 4 (parent 4.2.1) reactive backend on **Java 25** (enforced by the maven-enforcer plugin).
 Single Maven module, package `guru.springframework.spring6reactivemongo`. It is an OAuth2 JWT
 resource server exposing a reactive REST API backed by MongoDB (Reactive Mongo), packaged as Docker
 image and Helm chart.
@@ -8,7 +8,8 @@ image and Helm chart.
 ## Build & test commands
 
 - Full build: `./mvnw clean verify` — format checks, unit (`*Test`, surefire) + IT (`*IT`, failsafe)
-  tests, Helm lint/template, OpenAPI generation. `./mvnw verify` also runs the unit tests.
+  tests, Helm lint/template, `spring-boot:start`/`stop` app boot and OpenAPI generation
+  (`springdoc-openapi-maven-plugin`). `./mvnw verify` also runs the unit tests.
 - Unit tests only: `./mvnw test`. Single test: `./mvnw test -Dtest=BeerRestTest#methodName`.
 - `./mvnw clean install` additionally builds the Docker image and packages the Helm chart into
   `target/helm/repo/`. Skip the Docker build with `-Dskip.docker.build=true` /
@@ -44,8 +45,16 @@ is needed here. On a normal host (Windows/CI) this does not apply either.
 
 - Naming matters: `*Test` = unit (surefire), `*IT` = integration (failsafe). A `*Test` class will
   not run during `verify`'s failsafe phase and vice versa.
-- Tests use Testcontainers for MongoDB (`TestMongoDockerContainer`, e.g. `mongo:8.2.1`); Docker is
-  required. `verify` needs Docker and a reachable auth-server.
+- Unit tests (`*Test`) do not start containers.
+- Integration tests (`*IT`) use Testcontainers for MongoDB (`TestMongoDockerContainer`, `mongo:9.0.9`)
+  and the auth server (`AuthServerDockerContainer`, `MongoExtension`).
+  `Spring6ReactiveMongoApplicationComposeIT` starts `compose.yaml` via Testcontainers `ComposeContainer`
+  (dynamic host ports, own compose project); the existing Testcontainers tests remain unchanged.
+  Docker is required for `verify`.
+- `compose.yaml` keeps the dev defaults (`MONGODB_HOST_PORT=27018`, `AUTH_SERVER_HOST_PORT=9000`).
+  The Maven `spring-boot:start`/`stop` execution keeps using `compose.yaml` via
+  `spring.docker.compose.*` (profile `docker-with-compose`) for the app boot and `springdoc-openapi`
+  generation. No test uses `spring.docker.compose.*`.
 - Assertions are reactive (WebTestClient / StepVerifier); do not block reactor chains.
 
 ## Architecture
@@ -60,7 +69,7 @@ is needed here. On a normal host (Windows/CI) this does not apply either.
   name = chart dir name, namespace `spring-6-reactive-mongo`.
 - CI (`.github/workflows/`): `maven-build.yml` builds + deploys snapshots and triggers
   `deploy-and-test-cluster.yml` (in-cluster, using the auth-server chart from Repro).
-- CI pins Helm `v4.3.2` via `azure/setup-helm@v5.1.0` before the first Helm call (runner default is
+- CI pins Helm `v4.3.3` via `azure/setup-helm@v5.1.0` before the first Helm call (runner default is
   Helm 3). The sandbox kit ships Helm 4 as `helm`, so `-Dhelm.executable=helm4` is no longer needed.
 - Dependency updates are managed via `.github/dependabot.yml` and `.github/renovate.json`; validate
   changes with `renovate-config-validator`.
